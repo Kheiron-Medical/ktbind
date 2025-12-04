@@ -1,0 +1,9 @@
+runtimes:
+    - java@17.0.10
+    - python@3.11.11
+tools:
+    - lizard@1.17.31
+    - pmd@7.16.0
+    - pylint@3.3.9
+    - semgrep@1.78.0
+    - trivy@0.66.0

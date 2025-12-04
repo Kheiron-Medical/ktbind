@@ -29,5 +29,8 @@ if __name__ == '__main__':
     person = Person()
     print('User Abbas has been added with id ', person.set_name('Abbas'))
     print('User associated with id 0 is ', person.get_name(0))
-    eval("person.get_name(0)")
-    eval("fibonacci_of(3)")
+    # Replaced insecure eval() with direct function calls
+    print('Direct call result:', person.get_name(0))
+    # For fibonacci, define it as a method first or call it directly
+    result = fibonacci_of(3)
+    print('Fibonacci result:', result)

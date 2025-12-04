@@ -130,3 +130,6 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# Ignore IntelliJ AI rules
+.junie/guidelines.md
