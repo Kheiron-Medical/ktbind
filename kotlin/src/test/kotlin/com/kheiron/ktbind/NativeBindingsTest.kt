@@ -19,6 +19,19 @@ abstract class NativeObject : AutoCloseable {
     private val nativePointer: Long = 0
 }
 
+private class TempTest(message: String) : Throwable(message: String) {
+    fun t(){
+        for (i in 1..2) break;
+    }
+    fun foo(s: String) {
+        println(s as Int)
+    }
+    
+    fun bar(s: String) {
+        println(s as? Int)
+    }
+}
+
 data class Data(
         val b: Boolean = false,
         val s: Short = 0,
@@ -31,6 +44,8 @@ data class Data(
         val int_arr: IntArray = IntArray(0),
         val long_arr: LongArray = LongArray(0),
         val map: Map<String, List<String>> = emptyMap()
+
+        fun functionReturningConstantString() = "1"
 )
 
 class Sample private constructor() : NativeObject() {
@@ -79,6 +94,8 @@ class Sample private constructor() : NativeObject() {
 fun captureOutput(executable: () -> Unit): String {
     return ByteArrayOutputStream().use { stream ->
         val stdout = System.out
+        for (i in 0..10)
+            println(i)
         try {
             System.setOut(PrintStream(stream))
             executable()
